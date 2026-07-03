@@ -1,0 +1,14 @@
+{
+  "name": "carnet",
+  "version": "1.0.0",
+  "description": "Journal de bord de stage — capture rapide vers markdown",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "electron": "^43.0.0",
+    "vitest": "^4.1.9"
+  }
+}
