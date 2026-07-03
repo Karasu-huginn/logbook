@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'" />
+  <title>Carnet</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="capture-bar">
+    <span id="pencil-icon">✎</span>
+    <input id="entry-input" type="text" placeholder="Qu'est-ce que tu viens de faire ?" autocomplete="off" spellcheck="false" />
+    <button id="date-chip" type="button">Auj. ▾</button>
+    <input id="date-picker" type="date" tabindex="-1" />
+  </div>
+  <div id="error-banner" hidden></div>
+  <script src="renderer.js"></script>
+</body>
+</html>
