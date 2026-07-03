@@ -5,6 +5,8 @@ const errorBanner = document.getElementById('error-banner');
 
 const CHIP_DATE_FORMATTER = new Intl.DateTimeFormat('fr-FR', { weekday: 'short', day: '2-digit', month: '2-digit' });
 
+let isSaveInFlight = false;
+
 /** Return today's date as a local YYYY-MM-DD string. */
 function formatTodayIso() {
   const nowDate = new Date();
@@ -40,16 +42,22 @@ function showErrorBanner(messageText) {
   errorBanner.hidden = false;
 }
 
-/** Save the current entry; on success clear the input (main hides the bar). */
+/** Save the current entry, ignoring re-entrant calls; on success clear the input (main hides the bar). */
 async function submitEntry() {
-  const saveResult = await window.carnet.saveEntry({ text: entryInput.value, dateIso: datePicker.value });
-  if (saveResult.status === 'error') {
-    showErrorBanner(saveResult.message);
-    return;
+  if (isSaveInFlight) return;
+  isSaveInFlight = true;
+  try {
+    const saveResult = await window.carnet.saveEntry({ text: entryInput.value, dateIso: datePicker.value });
+    if (saveResult.status === 'error') {
+      showErrorBanner(saveResult.message);
+      return;
+    }
+    entryInput.value = '';
+    clearErrorBanner();
+    resetTargetDateToToday();
+  } finally {
+    isSaveInFlight = false;
   }
-  entryInput.value = '';
-  clearErrorBanner();
-  resetTargetDateToToday();
 }
 
 /** Discard the current text and hide the bar. */
