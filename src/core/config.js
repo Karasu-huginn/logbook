@@ -32,4 +32,14 @@ function resolveJournalDirectory(configFilePath, journalDirValue) {
   return path.resolve(path.dirname(configFilePath), journalDirValue);
 }
 
-module.exports = { DEFAULT_CONFIG, loadConfig, resolveJournalDirectory };
+/** Return "Ctrl" for the "Control" modifier segment, or the segment unchanged. */
+function abbreviateModifierSegment(acceleratorSegment) {
+  return acceleratorSegment === 'Control' ? 'Ctrl' : acceleratorSegment;
+}
+
+/** Return the accelerator in display form, e.g. "Control+Alt+L" -> "Ctrl+Alt+L". */
+function formatHotkeyDisplayLabel(hotkeyAccelerator) {
+  return hotkeyAccelerator.split('+').map(abbreviateModifierSegment).join('+');
+}
+
+module.exports = { DEFAULT_CONFIG, loadConfig, resolveJournalDirectory, formatHotkeyDisplayLabel };

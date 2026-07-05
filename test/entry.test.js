@@ -29,6 +29,15 @@ describe('parseLeadingTimeToken', () => {
   it('ignores times that are not leading', () => {
     expect(parseLeadingTimeToken('réunion à 14h30 ok')).toEqual({ timeLabel: null, remainingText: 'réunion à 14h30 ok' });
   });
+  it('accepts an hour-only token when followed by a colon', () => {
+    expect(parseLeadingTimeToken('15h : chronométrage du banc')).toEqual({ timeLabel: '15:00', remainingText: 'chronométrage du banc' });
+  });
+  it('rejects an hour-only token without a colon separator', () => {
+    expect(parseLeadingTimeToken('3h de debug')).toEqual({ timeLabel: null, remainingText: '3h de debug' });
+  });
+  it('rejects an invalid hour-only token', () => {
+    expect(parseLeadingTimeToken('25h : nawak')).toEqual({ timeLabel: null, remainingText: '25h : nawak' });
+  });
 });
 
 describe('formatEntryLine', () => {

@@ -1,6 +1,6 @@
 const path = require('path');
 const { app, globalShortcut, Notification } = require('electron');
-const { loadConfig, resolveJournalDirectory } = require('../core/config');
+const { loadConfig, resolveJournalDirectory, DEFAULT_CONFIG, formatHotkeyDisplayLabel } = require('../core/config');
 const { registerIpcHandlers } = require('./ipc');
 const { createTray } = require('./tray');
 const windowControl = require('./window');
@@ -24,6 +24,15 @@ function notifyUser(bodyText) {
   new Notification({ title: 'Carnet', body: bodyText }).show();
 }
 
+/** Try to register the accelerator for the capture bar; return false when it throws or is rejected. */
+function tryRegisterHotkey(hotkeyAccelerator) {
+  try {
+    return globalShortcut.register(hotkeyAccelerator, showCaptureBar);
+  } catch {
+    return false;
+  }
+}
+
 /** Build the whole app: config, window, IPC, tray, hotkey, startup notifications. */
 function startApplication() {
   app.setAppUserModelId('com.erwann.carnet');
@@ -32,9 +41,12 @@ function startApplication() {
   mainBarWindow = windowControl.createBarWindow();
   mainBarWindow.on('blur', handleWindowBlur);
   registerIpcHandlers(mainBarWindow, journalDirectoryPath);
-  createTray(journalDirectoryPath, showCaptureBar, config.hotkey);
-  const isHotkeyRegistered = globalShortcut.register(config.hotkey, showCaptureBar);
-  if (!isHotkeyRegistered) notifyUser(`Raccourci ${config.hotkey} indisponible — modifiez-le dans config.json.`);
+  createTray(journalDirectoryPath, showCaptureBar, formatHotkeyDisplayLabel(config.hotkey));
+  const isConfiguredHotkeyRegistered = tryRegisterHotkey(config.hotkey);
+  if (!isConfiguredHotkeyRegistered) {
+    if (config.hotkey !== DEFAULT_CONFIG.hotkey) tryRegisterHotkey(DEFAULT_CONFIG.hotkey);
+    notifyUser(`Raccourci ${formatHotkeyDisplayLabel(config.hotkey)} indisponible — modifiez-le dans config.json.`);
+  }
   if (isFallback) notifyUser('config.json invalide — valeurs par défaut utilisées.');
 }
 
@@ -47,7 +59,10 @@ function releaseGlobalShortcuts() {
 function keepRunningInTray() {}
 
 const hasSingleInstanceLock = app.requestSingleInstanceLock();
-if (!hasSingleInstanceLock) app.quit();
+if (!hasSingleInstanceLock) {
+  app.quit();
+  return;
+}
 
 app.on('second-instance', showCaptureBar);
 app.on('window-all-closed', keepRunningInTray);

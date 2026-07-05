@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { DEFAULT_CONFIG, loadConfig, resolveJournalDirectory } from '../src/core/config.js';
+import { DEFAULT_CONFIG, loadConfig, resolveJournalDirectory, formatHotkeyDisplayLabel } from '../src/core/config.js';
 
 let tempDir;
 beforeEach(() => { tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'carnet-config-')); });
@@ -48,5 +48,14 @@ describe('resolveJournalDirectory', () => {
   it('resolves relative paths from the config file directory', () => {
     expect(resolveJournalDirectory(path.join('C:', 'app', 'config.json'), '../journal'))
       .toBe(path.resolve(path.join('C:', 'app'), '../journal'));
+  });
+});
+
+describe('formatHotkeyDisplayLabel', () => {
+  it('maps the Control modifier to Ctrl', () => {
+    expect(formatHotkeyDisplayLabel('Control+Alt+L')).toBe('Ctrl+Alt+L');
+  });
+  it('leaves other accelerators untouched', () => {
+    expect(formatHotkeyDisplayLabel('Alt+Space')).toBe('Alt+Space');
   });
 });
