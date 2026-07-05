@@ -23,6 +23,9 @@ describe('parseLogbookLine', () => {
   it('ignores empty lines', () => {
     expect(parseLogbookLine('')).toBeNull();
   });
+  it('strips a trailing carriage return from CRLF files', () => {
+    expect(parseLogbookLine('12h15 : review doc\r')).toEqual({ timeLabel: '12:15', text: 'review doc' });
+  });
 });
 
 describe('migrateLogbook', () => {
