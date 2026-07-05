@@ -27,6 +27,7 @@ function createBarWindow() {
 
 /** Center the bar horizontally at 35% screen height, show it and notify the renderer. */
 function showBarWindow(barWindow) {
+  if (barWindow === null) return;
   const workArea = screen.getPrimaryDisplay().workArea;
   const xPosition = workArea.x + Math.round((workArea.width - BAR_WINDOW_WIDTH) / 2);
   const yPosition = workArea.y + Math.round(workArea.height * 0.35);
@@ -38,6 +39,7 @@ function showBarWindow(barWindow) {
 
 /** Hide the capture bar, keeping its renderer state intact. */
 function hideBarWindow(barWindow) {
+  if (barWindow === null) return;
   if (barWindow.isVisible()) barWindow.hide();
 }
 
