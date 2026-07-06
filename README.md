@@ -7,7 +7,11 @@ Journal de bord de stage : `Ctrl+Alt+L` n'importe où, une barre apparaît, tape
     npm install
     npm start
 
-Icône ronde bleue dans la zone de notification. Pour un lancement automatique : menu du tray → « Démarrer avec Windows ».
+Icône ronde bleue dans la zone de notification. `npm start` reste attaché au terminal : fermer le terminal ferme Carnet.
+
+Sans terminal :
+- double-clic sur `start-carnet.vbs` (lancement détaché, aucune fenêtre) ;
+- ou une fois pour toutes : menu du tray → « Démarrer avec Windows ».
 
 ## Utiliser
 
