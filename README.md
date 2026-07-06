@@ -36,6 +36,8 @@ Astuces de saisie :
 
 `hotkey` suit le format accélérateur d'Electron. Fichier invalide → valeurs par défaut + notification.
 
+`journalDir` : chemin absolu, ou relatif au dossier de `config.json` — avec le défaut `../journal`, le dossier `journal/` est créé à côté du dossier de l'application.
+
 ## Développer
 
     npm test          # tests unitaires du cœur (vitest)
